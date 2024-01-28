@@ -28,3 +28,19 @@ Build the object (currently just NEXT) and check it:
 sh build.sh
 ```
 
+# Adding a new file
+We have a decent amount of the SDK decompiled here: https://github.com/sozud/sotn-decomp/tree/master/src/main/psxsdk
+
+Copy a finished file to `src/snd`
+
+Add commands to build and check it to `build.sh` for `my_new_obj`
+
+```
+# build
+cd $BUILD_DIR && dosemu -quiet -dumb -f ./dosemurc -K . -E "ccpsx.exe -v -O2 -g0 -G0 -funsigned-char -c -I. my_new_obj.c -omy_new_obj.obj"
+
+# check
+cd $HOME_DIR && cargo run --release --manifest-path ./tools/psy-q-splitter/splitter/Cargo.toml diff_obj_with_lib ./psy-q/3.5/PSX/LIB/LIBSND.LIB NEXT ./build/my_new_obj.obj
+```
+
+Run `build.sh` and you should get an `objs matched` message if it's correct. Otherwise a diff will be printed.
