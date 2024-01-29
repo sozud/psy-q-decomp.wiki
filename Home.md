@@ -114,3 +114,41 @@ void SsSetTickMode(long tick_mode) {
         _snd_seq_tick_env[1] = 1;
         _snd_seq_tick_env[0] = tick_mode & 0xFFF;
 ```
+
+# Static Variables
+
+We'll look at this example: https://decomp.me/scratch/QPGXq
+
+We have two variables that don't have any symbol name information associated with them:
+
+```
+extern s32 D_00000000;
+extern s16 D_00000004;
+```
+
+When we try matching we see that there is a missing bytes section with 6 bytes of info.
+
+```
++ {                               {
++   "Command2": {                   "Command2": {
++     "len": 6,                       "len": 352,
++     "bytes": [                      "bytes": [
++       0,                              216,
++       0,                              255,
++       0,                              189,
++       0,                              39,
++       255,                            32,
++       255                             0,
++     ]                                 180,
++   }                                   175,
++ }                                     33,
+```
+
+This means that there must be some data associated with this file. Since there's no symbols for these two, we can guess that they are static variables. This change includes the data in the file, and since they are static inside the function, they don't get symbols. 
+
+```
+short SsVabTransBodyPartly(unsigned char* addr, unsigned long bufsize, short vabid) {
+    static s32 D_00000000 = 0;
+    static s16 D_00000004 = 0xffff;
+```
+The function is now matching.
