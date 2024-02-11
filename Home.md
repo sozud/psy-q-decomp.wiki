@@ -152,3 +152,7 @@ short SsVabTransBodyPartly(unsigned char* addr, unsigned long bufsize, short vab
     static s16 D_00000004 = 0xffff;
 ```
 The function is now matching.
+
+# Symbol numbers
+
+The symbols have to be in the same order in the header file for the symbol numbers to match. See this PR https://github.com/sozud/psy-q-decomp/pull/1/files
