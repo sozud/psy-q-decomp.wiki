@@ -180,3 +180,5 @@ void _SsClose(s16 seq_sep_num) {
 static void _SsClose(s16 seq_sep_num) {
 ...
 ```
+
+See https://github.com/sozud/psy-q-decomp/blob/master/src/snd/ssclose.c
