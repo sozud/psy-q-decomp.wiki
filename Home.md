@@ -156,3 +156,27 @@ The function is now matching.
 # Symbol numbers
 
 The symbols have to be in the same order in the header file for the symbol numbers to match. See this PR https://github.com/sozud/psy-q-decomp/pull/1/files
+
+# Local functions
+The following mismatch is caused by a function not being declared static. Command18 is a local symbol, while Command12 is an xdef. Note that this will also cause symbol number issues, obscuring the actual mismatch.
+```
++ {                               {
++   "Command18": {                  "Command12": {
++     "section_id": 2,                "number": 10,
++     "offset": 0,                    "section_id": 2,
++     "len": 8,                       "offset": 0,
++     "name": "_SsClose"              "len": 8,
++   }                                 "name": "_SsClose"
++ }                                 }
+mismatch
+```
+
+Making the function static fixes the issue:
+
+```
+void _SsClose(s16 seq_sep_num) {
+...
+
+static void _SsClose(s16 seq_sep_num) {
+...
+```
