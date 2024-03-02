@@ -184,6 +184,7 @@ static void _SsClose(s16 seq_sep_num) {
 See https://github.com/sozud/psy-q-decomp/blob/master/src/snd/ssclose.c
 
 # Compiler Versions
-
-3.3 2.6.3 Proven by https://decomp.me/scratch/a1Vqa
-3.5 2.6.3 Proven by https://decomp.me/scratch/yDZyc
+|Psy-Q | GCC | Reason |
+|------|-----|--------|
+|3.3 |2.6.3 |Proven by https://decomp.me/scratch/a1Vqa|
+|3.5 |2.6.3 |Proven by https://decomp.me/scratch/yDZyc|
