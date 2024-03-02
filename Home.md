@@ -45,6 +45,12 @@ cd $HOME_DIR && cargo run --release --manifest-path ./tools/psy-q-splitter/split
 
 Run `build.sh` and you should get an `objs matched` message if it's correct. Otherwise a diff will be printed.
 
+# Discord
+
+See #psy-q-decomp at the SOTN Decomp discord for discussion
+
+[![Join to our Discord server](https://discord.com/api/guilds/1079389589950705684/widget.png?style=banner2)](https://sotn-discord.xee.dev/)
+
 # Fixing Reloc problems
 Since we have the reloc information and we are comparing the output objects, matching is more stringent than the splat/decomp.me approach. Here's an example of taking an incorrect splat/decomp.me match and getting it matching for this project.
 
