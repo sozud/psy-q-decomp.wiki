@@ -189,6 +189,41 @@ static void _SsClose(s16 seq_sep_num) {
 
 See https://github.com/sozud/psy-q-decomp/blob/master/src/snd/ssclose.c
 
+# Data section relocs
+
+A reloc in the data section can be like this:
+
+```
+{                               {
+  "Command10": {                  "Command10": {
+    "type_": 2,                     "type_": 2,
+    "offset": 8,                    "offset": 8,
+    "expr": {                       "expr": {
+      "Expr2": {                      "Expr2": {
+        "idx": 13                       "idx": 13
+      }                               }
+    }                               }
+  }                               }
+}                               }
+```
+
+Which becomes:
+
+```
+struct SndSeqTickEnv _snd_seq_tick_env = {
+    0x3c,           
+    0x1,            
+    SsSeqCalledTbyT, /* reloc represents this */
+    0,             
+    0,             
+    0,             
+    0xff,          
+    0,             
+    0              
+};
+
+```
+
 # Compiler Versions
 |Psy-Q | GCC | Reason |
 |------|-----|--------|
