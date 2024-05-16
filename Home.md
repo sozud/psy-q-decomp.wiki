@@ -161,7 +161,44 @@ The function is now matching.
 
 # Symbol numbers
 
-The symbols have to be in the same order in the header file for the symbol numbers to match. See this PR https://github.com/sozud/psy-q-decomp/pull/1/files
+The symbols have to be in the same order in the header file for the symbol numbers to match. 
+
+For example we see this match in the following PR: https://github.com/sozud/psy-q-decomp/pull/2
+
+```
+{                               {
+  "Command48": {                  "Command48": {
+    "number": 22,                   "number": 22,
+    "section_id": 6,                "section_id": 6,
+    "size": 2,                      "size": 2,
+    "len": 9,                       "len": 9,
+    "name": "GsORGOFSY"             "name": "GsORGOFSY"
+  }                               }
+}                               }
+```
+
+If I rearrange the header like this
+```
+extern s16 GsORGOFSX; /* 21 */
+extern s16 PSDGPU; /* 23 */
+extern s16 GsORGOFSY;  /* 22 */
+```
+
+I get:
+```
++ {                               {
++   "Command48": {                  "Command48": {
++     "number": 22,                   "number": 23,
++     "section_id": 6,                "section_id": 6,
++     "size": 2,                      "size": 2,
++     "len": 9,                       "len": 9,
++     "name": "GsORGOFSY"             "name": "GsORGOFSY"
++   }                               }
++ }                               }
+mismatch
+```
+
+Which doesn't match. Also see this PR https://github.com/sozud/psy-q-decomp/pull/1/files
 
 # Local functions
 The following mismatch is caused by a function not being declared static. Command18 is a local symbol, while Command12 is an xdef. Note that this will also cause symbol number issues, obscuring the actual mismatch.
